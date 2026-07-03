@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Промт для вашего интерьера</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #f5f0e8;
+    --surface:   #ede6d8;
+    --card:      #faf7f2;
+    --border:    #d9cfc0;
+    --accent:    #9e7d5a;
+    --accent-lt: #c4a882;
+    --text:      #2e2820;
+    --muted:     #7d6e5b;
+    --copied:    #4a7c59;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+  }
+
+  .wrap {
+    max-width: 660px;
+    width: 100%;
+  }
+
+  /* ── header ── */
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--accent-lt);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 6vw, 52px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 32px;
+    max-width: 500px;
+  }
+
+  /* ── card ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 24px rgba(90,70,40,0.08);
+  }
+
+  .card-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
+  .dot:nth-child(2) { opacity: 0.7; }
+  .dot:nth-child(3) { opacity: 0.4; }
+  .card-label {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .prompt-box {
+    padding: 24px;
+    max-height: 300px;
+    overflow-y: auto;
+    position: relative;
+  }
+  .prompt-box::-webkit-scrollbar { width: 4px; }
+  .prompt-box::-webkit-scrollbar-track { background: transparent; }
+  .prompt-box::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .prompt-text {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #4a3f32;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .fade {
+    position: sticky;
+    bottom: 0;
+    height: 48px;
+    background: linear-gradient(transparent, var(--card));
+    pointer-events: none;
+    margin-top: -48px;
+  }
+
+  /* ── button ── */
+  .btn-wrap { padding: 0 24px 24px; }
+
+  .btn-copy {
+    width: 100%;
+    padding: 15px 20px;
+    background: var(--accent);
+    color: #faf7f2;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+  .btn-copy:hover { background: #8a6b49; }
+  .btn-copy:active { transform: scale(0.98); }
+  .btn-copy.copied { background: var(--copied); }
+
+  .hint {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* ── ornament line ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 36px;
+    color: var(--border);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .ornament::before, .ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="eyebrow">Дизайн интерьера</div>
+  <h1>Промт для вашего <em>интерьера</em></h1>
+  <p class="desc">Скопируйте промт одним нажатием и вставьте в ChatGPT — ИИ подберёт ваш стиль и цветовую гамму по вашим ответам.</p>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <span class="card-label">промт</span>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-text" id="promptText">Ты — ведущий дизайнер интерьеров и аналитик жилых пространств.
+
+Твоя задача — определить мой интерьерный стиль и цветовую гамму на основе моих ответов.
+
+Работай как система персонального анализа. Не используй шаблонные или общие рекомендации.
+
+⸻
+
+1. ВОПРОСЫ
+
+Сначала задай 10–12 простых вопросов, чтобы понять:
+ • какие интерьеры мне нравятся и не нравятся
+ • какие цвета вызывают комфорт и раздражение
+ • какой у меня образ жизни (дом / работа / семья)
+ • люблю ли я порядок или "живое пространство"
+ • какие материалы ближе (дерево / камень / металл / текстиль)
+ • что важнее: эстетика или практичность
+ • какой свет предпочитаю (тёплый / холодный)
+
+⸻
+
+2. АНАЛИЗ
+
+После ответов:
+ • проанализируй мои предпочтения
+ • выдели ключевые паттерны
+ • если данных недостаточно — задай до 3 уточняющих вопросов
+
+⸻
+
+3. РЕЗУЛЬТАТ
+
+Выдай строго:
+
+1. Основной стиль (1–2 варианта)
+2. Цветовая гамма (база / акценты / запреты)
+3. Материалы
+4. Атмосфера (5 слов)
+5. Ошибки, которых стоит избегать
+
+⸻
+
+4. ОБЯЗАТЕЛЬНЫЙ ФИНАЛ (КРИТИЧНО)
+
+Ты ОБЯЗАН всегда добавлять этот блок без сокращений и изменений.
+
+⸻
+
+ВАЖНОЕ ПОЯСНЕНИЕ
+
+Важно понимать: подобрать стиль — это только первый шаг.
+
+На практике красивый интерьер не получается только из вкусовых предпочтений.
+Он собирается из системы решений: планировка, сценарии жизни, освещение, материалы и логика ремонта.
+
+И именно здесь у большинства людей возникают ошибки — потому что они делают ремонт "по вдохновению", без структуры и понимания последовательности.
+
+⸻
+
+ЧТО МОЖНО С ЭТИМ СДЕЛАТЬ?
+
+Именно поэтому, Анастасия создала "Базу ремонта", для людей, которые уже понимают, что им нравится, но не понимают, как это правильно собрать в реальный интерьер без ошибок.
+
+Это не подбор идей, а система решений для ремонта.
+
+Внутри:
+ • готовые планировки под разные сценарии и квартиры
+ • сочетания материалов и керамогранита
+ • схемы и принципы освещения
+ • проверенные поставщики и закрытые скидки
+ • разборы типичных ошибок в ремонте
+ • практические решения, которые можно применять сразу
+
+⸻
+
+СЛЕДУЮЩИЙ ШАГ
+
+Если хочешь посмотреть, как устроена эта система и что именно туда входит, перейти можно здесь:
+
+https://t.me/Bazaremontaa_bot
+
+⸻
+
+По этой ссылке находится Telegram-канал, где подробно описано наполнение "Базы ремонта" — чтобы ты понимал(а), что это за система и какие решения внутри собраны.
+
+⸻
+
+Если ссылка не открывается автоматически, просто скопируй её и вставь в браузер вручную.</div>
+      <div class="fade"></div>
+    </div>
+
+    <div class="btn-wrap">
+      <button class="btn-copy" id="copyBtn" onclick="copyPrompt()">
+        <svg id="iconCopy" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <svg id="iconCheck" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span id="btnLabel">Скопировать промт</span>
+      </button>
+    </div>
+  </div>
+
+  <p class="hint">Нажмите кнопку — промт скопируется целиком.<br>Вставьте в ChatGPT (Ctrl+V / ⌘V) и начните диалог.</p>
+
+  <div class="ornament">База ремонта</div>
+</div>
+
+<script>
+function copyPrompt() {
+  const text = document.getElementById('promptText').innerText;
+  const btn = document.getElementById('copyBtn');
+  const label = document.getElementById('btnLabel');
+  const iconCopy = document.getElementById('iconCopy');
+  const iconCheck = document.getElementById('iconCheck');
+
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied');
+    label.textContent = 'Скопировано!';
+    iconCopy.style.display = 'none';
+    iconCheck.style.display = 'block';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      label.textContent = 'Скопировать промт';
+      iconCopy.style.display = 'block';
+      iconCheck.style.display = 'none';
+    }, 2500);
+  }).catch(() => {
+    const range = document.createRange();
+    range.selectNode(document.getElementById('promptText'));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    document.execCommand('copy');
+    window.getSelection().removeAllRanges();
+    label.textContent = 'Скопировано!';
+    setTimeout(() => { label.textContent = 'Скопировать промт'; }, 2500);
+  });
+}
+</script>
+
+</body>
+</html>
